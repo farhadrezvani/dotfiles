@@ -1,0 +1,27 @@
+[user]
+	name = Farhad Rezvani
+	email = 4rezvani@gmail.com
+
+[init]
+	defaultBranch = main
+
+[pull]
+	rebase = false
+
+[push]
+	autoSetupRemote = true
+
+[branch]
+	autoSetupMerge = true
+
+[rebase]
+	updateRefs = true
+
+[diff]
+  external = difft
+
+[filter "lfs"]
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process

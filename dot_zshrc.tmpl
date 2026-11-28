@@ -1,0 +1,87 @@
+# enable antidote
+source ${ZDOTDIR:-$HOME}/.antidote/antidote.zsh
+antidote load ${ZDOTDIR:-$HOME}/.zsh_plugins
+
+# enable zsh history
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=60000
+SAVEHIST=50000
+
+setopt HIST_IGNORE_SPACE # do not save a command if it starts with a space
+setopt HIST_IGNORE_DUPS  # do not save duplicate commands
+
+# solve weird extra character issues when auto completing
+export LANG="en_US.UTF-8"
+
+if [[ -d $HOME/.local/bin ]] ; then 
+  export PATH=$HOME/.local/bin:$PATH
+fi 
+
+if [[ -d $HOME/.krew ]] ; then
+  export PATH=$HOME/.krew/bin:$PATH
+fi
+
+# enable brew if found on linux
+if [ -f /home/linuxbrew/.linuxbrew/bin/brew ] ; then
+  eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+
+if command -v mise > /dev/null ; then
+  eval "$(mise activate zsh)"
+fi
+
+# (neo)vim
+if command -v nvim > /dev/null ; then
+  export EDITOR="nvim"
+  export VISUAL="nvim"
+elif command -v vim > /dev/null ; then
+  export EDITOR="vim"
+  export VISUAL="vim"
+fi
+
+if command -v lsd > /dev/null ; then
+  alias ls="lsd"
+  alias ll="ls -lgh"
+  alias la='ls -a'
+  alias lla='ls -lgha'
+  alias lt='ls --tree'
+fi
+
+# enable zsh vi-mode
+bindkey -v
+export KEYTIMEOUT=1 # make switching between modes faster
+
+# enable the starship prompt
+if command -v starship > /dev/null ; then
+  eval "$(starship init zsh)"
+fi
+
+# enable fzf autocompletion and key-bindings if found
+if command -v fzf > /dev/null ; then
+  source <(fzf --zsh)
+fi
+
+if command -v kubectl > /dev/null ; then
+  source <(kubectl completion zsh)
+  alias k="kubectl"
+fi
+
+if command -v flux > /dev/null ; then
+  source <(flux completion zsh)
+fi
+
+# some nice functions and aliases
+
+## use bat instead of cat 
+if command -v bat > /dev/null ; then
+  alias cat="bat"
+fi
+
+## bat on debian based systems is batcat
+if command -v batcat > /dev/null ; then
+  alias cat="batcat"
+fi
+
+if command -v zoxide > /dev/null ; then
+  eval "$(zoxide init zsh)"
+fi

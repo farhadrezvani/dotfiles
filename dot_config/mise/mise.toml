@@ -1,0 +1,28 @@
+min_version = "2026.8.12"
+
+[tools]
+bat = "0.26.1"
+difftastic = "0.71.0"
+doggo = "1.4.0"
+fd = "10.5.0"
+fzf = "0.74.4"
+github-cli = "2.102.0"
+"github:neovim/neovim" = "0.12.5"
+"github:twpayne/chezmoi" = "2.73.0"
+"github:skevetter/devpod" = "0.26.2"
+herdr = "0.9.3"
+jj = "0.45.1"
+lsd = "1.2.0"
+node = "26.10.0"
+"npm:@earendil-works/pi-coding-agent" = "1.5.2"
+ripgrep = "15.2.0"
+starship = "1.26.0"
+zellij = "0.45.1"
+zoxide = "0.10.0"
+lazygit = "0.66.3"
+
+[settings]
+experimental = true
+lockfile = true
+pin = true
+minimum_release_age = "7d"
